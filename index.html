@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nyirefami Limited | Pure &amp; Natural Cereal Flours in Arusha, Tanzania (Unga wa Ulezi, Mtama, Sooji)</title>
-  <meta name="description" content="Nyirefami Limited mills and packages clean, stone-free cereal flours in Arusha, Tanzania—including Unga wa Ulezi (Finger Millet Flour), Unga wa Mtama (Sorghum Flour), and Unga wa Sooji (Wheat Semolina) for families and wholesale buyers.">
-  <meta name="keywords" content="Nyirefami Limited, cereal flour Arusha, stone free flour Tanzania, Unga wa Ulezi, Finger Millet Flour, Wimbi flour, Unga wa Mtama, Sorghum Flour, Unga wa Sooji, Wheat Grain Flour, porridge flour Tanzania">
+  <title>Product Catalog | Unga wa Ulezi, Mtama &amp; Sooji — Nyirefami Limited Arusha</title>
+  <meta name="description" content="Order stone-free cereal flours from Nyirefami Limited in Arusha, Tanzania: Unga wa Ulezi (Finger Millet Flour), Unga wa Mtama (Sorghum Flour), and Unga wa Sooji (Wheat Grain Flour) in 1kg, 2kg, 5kg, and 10kg bags.">
+  <meta name="keywords" content="Unga wa Ulezi, Finger Millet Flour, Wimbi flour Tanzania, Unga wa Mtama, Sorghum Flour Arusha, Unga wa Sooji, Wheat Grain Flour semolina, cereal flour catalog Tanzania">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,13 +15,15 @@
 
   <header>
     <a href="index.html" class="logo-container">
-      <div class="logo-badge"><img src="logo.jpg" alt="Nyirefami Limited Logo - Arusha Cereal Millers"></div>
+      <div class="logo-badge">
+        <img src="logo.jpg" alt="Nyirefami Limited Logo - Arusha Cereal Millers">
+      </div>
       <div class="company-title">Nyirefami Limited</div>
     </a>
     <nav>
       <ul>
-        <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
-        <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="products.html" class="active" data-i18n="nav_products">Products</a></li>
         <li><a href="order.html"><span data-i18n="nav_cart">Order Cart</span> <span id="cart-badge" class="cart-nav-badge">0</span></a></li>
         <li><a href="mission.html" data-i18n="nav_mission">Mission</a></li>
         <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
@@ -33,116 +35,85 @@
     </nav>
   </header>
 
-  <section class="hero">
-    <h1 data-i18n="hero_title">Pure and Natural</h1>
-    <p data-i18n="hero_sub">Premium quality milling and packaging of clean, stone free cereal flours in Arusha, Tanzania — Unga wa Ulezi, Unga wa Mtama, and Unga wa Sooji.</p>
-    <a href="products.html" class="btn-primary" data-i18n="hero_btn">Browse &amp; Order Products</a>
-  </section>
-
   <main class="container">
-    
-    <!-- Brief Mission Snapshot -->
-    <div class="card" style="margin-bottom: 3rem; background: linear-gradient(to right, #FFFFFF, #FAF6F0);">
-      <span class="badge" data-i18n="purpose_badge">Our Purpose</span>
-      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;" data-i18n="purpose_title">Nourishing Whole Families</h3>
-      <p style="font-size: 1.05rem;" data-i18n="purpose_desc">
-        Nyirefami Limited is dedicated to processing and packaging high quality cereal flours in Arusha, Tanzania for all household income levels, with special emphasis on baby porridge and family nutrition.
-      </p>
-      <a href="mission.html" style="display: inline-block; margin-top: 1rem; color: var(--primary); font-weight: 700; text-decoration: none;" data-i18n="purpose_link">Read Mission Statement &rarr;</a>
-    </div>
+    <h2 class="section-title" data-i18n="catalog_title">Product Catalog — Unga wa Ulezi, Mtama &amp; Sooji</h2>
 
-    <!-- Top Selling Cereals (3x1 Row on Mobile) -->
-    <h2 class="section-title" data-i18n="essential_title">Our Essential Products</h2>
-    <div class="grid-3 essential-products-row" style="margin-top: 1.5rem; margin-bottom: 3rem;">
-      
-      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <!-- 3 Approved Products Grid -->
+    <div class="product-grid">
+
+      <!-- 1. Finger Millet Flour -->
+      <div id="ulezi" class="product-card">
         <div>
+          <div class="product-img-container"><img src="04.JPG" alt="Unga wa Ulezi graded finger millet flour packet by Nyirefami Limited Arusha"></div>
           <span class="badge" data-i18n="prod_ulezi_badge">Unga wa Ulezi • Finger Millet Flour</span>
-          <p data-i18n="ess_ulezi_desc">Rich in natural calcium and iron, our graded finger millet (wimbi) flour is a top choice for energizing family porridge and nursing mothers.</p>
+          <p data-i18n="prod_ulezi_desc">Traditional breakfast energizer (wimbi); highly recommended for nursing mothers and postpartum recovery.</p>
         </div>
-        <div style="margin-top: 1rem;">
-          <a href="products.html#ulezi" class="btn-primary essential-btn" data-i18n="btn_order_ulezi">Order Ulezi</a>
+        <div>
+          <div class="product-options-row">
+            <div class="option-group">
+              <label for="ulezi-pkg" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
+              <select id="ulezi-pkg" class="package-select">
+                <option value="0">1kg Bag</option><option value="1">2kg Bag</option><option value="2">5kg Bag</option><option value="3">10kg Bag</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="ulezi-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
+              <input type="number" id="ulezi-qty" class="quantity-input" value="1" min="1">
+            </div>
+          </div>
+          <button class="btn-primary" style="width: 100%;" onclick="addToCart('ulezi', document.getElementById('ulezi-pkg').value, 'ulezi-qty')" data-i18n="btn_add_cart">+ Add to Order Cart</button>
         </div>
       </div>
 
-      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <!-- 2. Sorghum Flour -->
+      <div id="mtama" class="product-card">
         <div>
+          <div class="product-img-container"><img src="02.JPG" alt="Unga wa Mtama graded sorghum flour packet by Nyirefami Limited Arusha"></div>
           <span class="badge" data-i18n="prod_mtama_badge">Unga wa Mtama • Sorghum Flour</span>
-          <p data-i18n="ess_mtama_desc">Finely milled from selected domestic sorghum grains, packed with dietary fiber for wholesome ugali, porridge, and baking.</p>
+          <p data-i18n="prod_mtama_desc">Great for stiff porridge (ugali) and baking; beneficial for diabetic diets and fracture recovery.</p>
         </div>
-        <div style="margin-top: 1rem;">
-          <a href="products.html#mtama" class="btn-primary essential-btn" data-i18n="btn_order_mtama">Order Mtama</a>
-        </div>
-      </div>
-
-      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
         <div>
+          <div class="product-options-row">
+            <div class="option-group">
+              <label for="mtama-pkg" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
+              <select id="mtama-pkg" class="package-select">
+                <option value="0">1kg Bag</option><option value="1">2kg Bag</option><option value="2">5kg Bag</option><option value="3">10kg Bag</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="mtama-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
+              <input type="number" id="mtama-qty" class="quantity-input" value="1" min="1">
+            </div>
+          </div>
+          <button class="btn-primary" style="width: 100%;" onclick="addToCart('mtama', document.getElementById('mtama-pkg').value, 'mtama-qty')" data-i18n="btn_add_cart">+ Add to Order Cart</button>
+        </div>
+      </div>
+
+      <!-- 3. Wheat Grain Flour -->
+      <div id="sooji" class="product-card">
+        <div>
+          <div class="product-img-container"><img src="03.JPG" alt="Unga wa Sooji graded wheat grain semolina flour packet by Nyirefami Limited Arusha"></div>
           <span class="badge" data-i18n="prod_sooji_badge">Unga wa Sooji • Wheat Grain Flour</span>
-          <p data-i18n="ess_sooji_desc">Graded wheat semolina flour ideal for growing children aged 4+ months, soft chapati, maandazi, cakes, and creamy desserts.</p>
+          <p data-i18n="prod_sooji_desc">Nutritious semolina option for babies aged 4+ months; ideal for cream cakes, chapati, maandazi, macaroni, and desserts.</p>
         </div>
-        <div style="margin-top: 1rem;">
-          <a href="products.html#sooji" class="btn-primary essential-btn" data-i18n="btn_order_sooji">Order Sooji</a>
+        <div>
+          <div class="product-options-row">
+            <div class="option-group">
+              <label for="sooji-pkg" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
+              <select id="sooji-pkg" class="package-select">
+                <option value="0">1kg Bag</option><option value="1">2kg Bag</option><option value="2">5kg Bag</option><option value="3">10kg Bag</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="sooji-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
+              <input type="number" id="sooji-qty" class="quantity-input" value="1" min="1">
+            </div>
+          </div>
+          <button class="btn-primary" style="width: 100%;" onclick="addToCart('sooji', document.getElementById('sooji-pkg').value, 'sooji-qty')" data-i18n="btn_add_cart">+ Add to Order Cart</button>
         </div>
       </div>
 
     </div>
-
-    <!-- Executive Leadership & Management Section -->
-    <div style="margin-bottom: 4rem;">
-      <h2 class="section-title" data-i18n="exec_title">Executive Leadership &amp; Management</h2>
-
-      <div class="management-grid">
-        <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-          <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent-gold); margin-bottom: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); background: var(--light-bg); display: flex; align-items: center; justify-content: center;">
-            <img src="logo.jpg" alt="Robert Nyirenda - Founder of Nyirefami Limited" style="width: 100%; height: 100%; object-fit: cover;">
-          </div>
-          <h3 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.3rem;">Robert Nyirenda</h3>
-          <div style="color: var(--primary); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="role_founder">Founder</div>
-        </div>
-
-        <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-          <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent-gold); margin-bottom: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); background: var(--light-bg); display: flex; align-items: center; justify-content: center;">
-            <img src="logo.jpg" alt="Edna Nyirenda - Founder of Nyirefami Limited" style="width: 100%; height: 100%; object-fit: cover;">
-          </div>
-          <h3 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.3rem;">Edna Nyirenda</h3>
-          <div style="color: var(--primary); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="role_founder">FOUNDER</div>
-        </div>
-
-        <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-          <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent-gold); margin-bottom: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); background: var(--light-bg); display: flex; align-items: center; justify-content: center;">
-            <img src="logo.jpg" alt="Chisero Nyirenda - Founder of Nyirefami Limited" style="width: 100%; height: 100%; object-fit: cover;">
-          </div>
-          <h3 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.3rem;">Chisero Nyirenda</h3>
-          <div style="color: var(--primary); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="role_founder">FOUNDER</div>
-        </div>
-
-        <div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-          <div style="width: 90px; height: 90px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent-gold); margin-bottom: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); background: var(--light-bg); display: flex; align-items: center; justify-content: center;">
-            <img src="logo.jpg" alt="Marsha Nyirenda - Operations Director at Nyirefami Limited" style="width: 100%; height: 100%; object-fit: cover;">
-          </div>
-          <h3 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.3rem;">Marsha Nyirenda</h3>
-          <div style="color: var(--primary); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;" data-i18n="role_od">Operations Director</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Brief Company History Snapshot -->
-    <div class="grid-2">
-      <div class="card">
-        <h3 data-i18n="hist_title">Established in Arusha</h3>
-        <p data-i18n="hist_desc">Originally established in 1981 as re-pack flour and re-registered in 1991 under Certificate No. 50656, we have over four decades of heritage in milling clean cereal products in Tanzania.</p>
-        <br>
-        <a href="about.html" style="color: var(--primary); font-weight: 700; text-decoration: none;" data-i18n="hist_link">Read Full History &rarr;</a>
-      </div>
-      
-      <div class="card">
-        <h3 data-i18n="qual_title">Quality &amp; Hygiene Vow</h3>
-        <p data-i18n="qual_desc">Our personal touch in grain washing, stone extraction, and hygienic packaging ensures every bag delivered is pure and spotless.</p>
-        <br>
-        <a href="about.html" style="color: var(--primary); font-weight: 700; text-decoration: none;" data-i18n="qual_link">Contact Details &rarr;</a>
-      </div>
-    </div>
-
   </main>
 
   <footer>
