@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Cart - Nyirefami Limited</title>
+  <title>Order Inquiry Cart | Direct WhatsApp Flour Orders — Nyirefami Limited Arusha</title>
+  <meta name="description" content="Review your selected cartons of stone-free Unga wa Ulezi, Unga wa Mtama, and Unga wa Sooji and submit your retail or wholesale flour inquiry directly to Nyirefami Limited in Arusha via WhatsApp.">
+  <meta name="keywords" content="order flour Arusha, wholesale cereal flour Tanzania, Nyirefami WhatsApp order, bulk Unga wa Ulezi, bulk Unga wa Mtama, bulk Unga wa Sooji">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +15,7 @@
 
   <header>
     <a href="index.html" class="logo-container">
-      <div class="logo-badge"><img src="logo.jpg" alt="Nyirefami Logo"></div>
+      <div class="logo-badge"><img src="logo.jpg" alt="Nyirefami Limited Logo - Arusha Cereal Millers"></div>
       <div class="company-title">Nyirefami Limited</div>
     </a>
     <nav>
@@ -24,7 +26,7 @@
         <li><a href="mission.html" data-i18n="nav_mission">Mission</a></li>
         <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
       </ul>
-      <select id="lang-switcher" class="lang-select" onchange="changeLanguage(this.value)">
+      <select id="lang-switcher" class="lang-select" aria-label="Select Language" onchange="changeLanguage(this.value)">
         <option value="en">EN</option>
         <option value="sw">SW</option>
       </select>
@@ -32,12 +34,11 @@
   </header>
 
   <main class="container">
-    <h2 class="section-title" data-i18n="cart_page_title">Your Inquiry Cart</h2>
+    <h2 class="section-title" data-i18n="cart_page_title">Your Flour Order Inquiry Cart</h2>
 
     <div id="empty-cart-msg" class="card" style="text-align: center; padding: 3rem; display: none;">
       <h3 data-i18n="cart_empty_title">Your cart is currently empty</h3>
-      <!--<p style="margin: 1rem 0 1.5rem; color: var(--text-muted);" data-i18n="cart_empty_desc">Explore our catalog of clean, stone-free cereal products and add items to your inquiry.</p>-->
-      <a href="products.html" class="btn-primary" data-i18n="cart_browse_btn">Browse Products</a>
+      <a href="products.html" class="btn-primary" data-i18n="cart_browse_btn">Browse Ulezi, Mtama &amp; Sooji Products</a>
     </div>
 
     <div id="cart-content-section" class="grid-2">
@@ -74,8 +75,7 @@
 
       <!-- Right: Customer Info & WhatsApp Submission Form -->
       <div class="card">
-        <h3 data-i18n="form_title">Customer Details & Submission</h3>
-       <!-- <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.2rem;" data-i18n="form_desc">Fill in your details below to submit your inquiry directly to our sales team via WhatsApp.</p>-->
+        <h3 data-i18n="form_title">Customer Details &amp; Submission</h3>
         
         <form onsubmit="submitOrder(event)">
           <div class="order-form-group">
@@ -102,7 +102,7 @@
   </main>
 
   <footer>
-    <p>&copy; Nyirefami Limited. Arusha, Tanzania. | <a href="terms.html" data-i18n="footer_terms">Terms & Conditions</a></p>
+    <p>&copy; Nyirefami Limited. Arusha, Tanzania. | <a href="terms.html" data-i18n="footer_terms">Terms &amp; Conditions</a></p>
     <p><span data-i18n="footer_orders">Direct Orders:</span> <a href="mailto:info@nyirefamiltd.co.tz">info@nyirefamiltd.co.tz</a> | Tel: <a href="tel:+255754278149">+255 (0)754 278149</a></p>
   </footer>
 
