@@ -284,6 +284,18 @@ header::after {
   color: var(--text-muted);
 }
 
+.card a[href^="tel:"],
+.card a[href^="mailto:"] {
+  font-weight: 600;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.card a[href^="tel:"]:hover,
+.card a[href^="mailto:"]:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
 .product-card {
   background: var(--card-bg);
   border-radius: 12px;
@@ -531,6 +543,13 @@ footer {
 footer a {
   color: var(--accent-gold);
   text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+footer a:hover {
+  color: #F2BA49;
+  text-decoration: underline;
 }
 
 /* --- MOBILE & TABLET QUERY (Optimized for Redmi Note 7, iPhone SE & small screens) --- */
