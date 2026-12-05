@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Catalog - Nyirefami Limited</title>
+  <title>Product Catalog | Unga wa Ulezi, Mtama &amp; Sooji — Nyirefami Limited Arusha</title>
+  <meta name="description" content="Order stone-free cereal flours from Nyirefami Limited in Arusha, Tanzania: Unga wa Ulezi (Finger Millet Flour), Unga wa Mtama (Sorghum Flour), and Unga wa Sooji (Wheat Grain Flour) in 1kg, 2kg, 5kg, and 10kg bags.">
+  <meta name="keywords" content="Unga wa Ulezi, Finger Millet Flour, Wimbi flour Tanzania, Unga wa Mtama, Sorghum Flour Arusha, Unga wa Sooji, Wheat Grain Flour semolina, cereal flour catalog Tanzania">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +16,7 @@
   <header>
     <a href="index.html" class="logo-container">
       <div class="logo-badge">
-        <img src="logo.jpg" alt="Nyirefami Logo">
+        <img src="logo.jpg" alt="Nyirefami Limited Logo - Arusha Cereal Millers">
       </div>
       <div class="company-title">Nyirefami Limited</div>
     </a>
@@ -26,7 +28,7 @@
         <li><a href="mission.html" data-i18n="nav_mission">Mission</a></li>
         <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
       </ul>
-      <select id="lang-switcher" class="lang-select" onchange="changeLanguage(this.value)">
+      <select id="lang-switcher" class="lang-select" aria-label="Select Language" onchange="changeLanguage(this.value)">
         <option value="en">EN</option>
         <option value="sw">SW</option>
       </select>
@@ -34,7 +36,7 @@
   </header>
 
   <main class="container">
-    <h2 class="section-title" data-i18n="catalog_title">Product Catalog</h2>
+    <h2 class="section-title" data-i18n="catalog_title">Product Catalog — Unga wa Ulezi, Mtama &amp; Sooji</h2>
 
     <!-- 3 Approved Products Grid -->
     <div class="product-grid">
@@ -42,20 +44,20 @@
       <!-- 1. Finger Millet Flour -->
       <div id="ulezi" class="product-card">
         <div>
-          <div class="product-img-container"><img src="04.JPG" alt="Finger Millet Flour"></div>
-          <span class="badge" data-i18n="prod_ulezi_badge">Finger Millet Flour</span>
-          <p data-i18n="prod_ulezi_desc">Traditional breakfast energizer; highly recommended for nursing mothers and postpartum recovery.</p>
+          <div class="product-img-container"><img src="04.JPG" alt="Unga wa Ulezi graded finger millet flour packet by Nyirefami Limited Arusha"></div>
+          <span class="badge" data-i18n="prod_ulezi_badge">Unga wa Ulezi • Finger Millet Flour</span>
+          <p data-i18n="prod_ulezi_desc">Traditional breakfast energizer (wimbi); highly recommended for nursing mothers and postpartum recovery.</p>
         </div>
         <div>
           <div class="product-options-row">
             <div class="option-group">
-              <label style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
+              <label for="ulezi-pkg" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
               <select id="ulezi-pkg" class="package-select">
                 <option value="0">1kg Bag</option><option value="1">2kg Bag</option><option value="2">5kg Bag</option><option value="3">10kg Bag</option>
               </select>
             </div>
             <div class="option-group">
-              <label style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
+              <label for="ulezi-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
               <input type="number" id="ulezi-qty" class="quantity-input" value="1" min="1">
             </div>
           </div>
@@ -66,20 +68,20 @@
       <!-- 2. Sorghum Flour -->
       <div id="mtama" class="product-card">
         <div>
-          <div class="product-img-container"><img src="02.JPG" alt="Sorghum Flour"></div>
-          <span class="badge" data-i18n="prod_mtama_badge">Sorghum Flour</span>
-          <p data-i18n="prod_mtama_desc">Great for stiff porridge and baking; beneficial for diabetic diets and fracture recovery.</p>
+          <div class="product-img-container"><img src="02.JPG" alt="Unga wa Mtama graded sorghum flour packet by Nyirefami Limited Arusha"></div>
+          <span class="badge" data-i18n="prod_mtama_badge">Unga wa Mtama • Sorghum Flour</span>
+          <p data-i18n="prod_mtama_desc">Great for stiff porridge (ugali) and baking; beneficial for diabetic diets and fracture recovery.</p>
         </div>
         <div>
           <div class="product-options-row">
             <div class="option-group">
-              <label style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
+              <label for="mtama-pkg" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
               <select id="mtama-pkg" class="package-select">
                 <option value="0">1kg Bag</option><option value="1">2kg Bag</option><option value="2">5kg Bag</option><option value="3">10kg Bag</option>
               </select>
             </div>
             <div class="option-group">
-              <label style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
+              <label for="mtama-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
               <input type="number" id="mtama-qty" class="quantity-input" value="1" min="1">
             </div>
           </div>
@@ -90,20 +92,20 @@
       <!-- 3. Wheat Grain Flour -->
       <div id="sooji" class="product-card">
         <div>
-          <div class="product-img-container"><img src="03.JPG" alt="Wheat Grain Flour"></div>
-          <span class="badge" data-i18n="prod_sooji_badge">Wheat Grain Flour</span>
-          <p data-i18n="prod_sooji_desc">Nutritious option for babies aged 4+ months; ideal for cream cakes, macaroni, and desserts.</p>
+          <div class="product-img-container"><img src="03.JPG" alt="Unga wa Sooji graded wheat grain semolina flour packet by Nyirefami Limited Arusha"></div>
+          <span class="badge" data-i18n="prod_sooji_badge">Unga wa Sooji • Wheat Grain Flour</span>
+          <p data-i18n="prod_sooji_desc">Nutritious semolina option for babies aged 4+ months; ideal for cream cakes, chapati, maandazi, macaroni, and desserts.</p>
         </div>
         <div>
           <div class="product-options-row">
             <div class="option-group">
-              <label style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
+              <label for="sooji-pkg" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_pkg">Package Size</label>
               <select id="sooji-pkg" class="package-select">
                 <option value="0">1kg Bag</option><option value="1">2kg Bag</option><option value="2">5kg Bag</option><option value="3">10kg Bag</option>
               </select>
             </div>
             <div class="option-group">
-              <label style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
+              <label for="sooji-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
               <input type="number" id="sooji-qty" class="quantity-input" value="1" min="1">
             </div>
           </div>
@@ -115,7 +117,7 @@
   </main>
 
   <footer>
-    <p>&copy; Nyirefami Limited. Arusha, Tanzania. | <a href="terms.html" data-i18n="footer_terms">Terms & Conditions</a></p>
+    <p>&copy; Nyirefami Limited. Arusha, Tanzania. | <a href="terms.html" data-i18n="footer_terms">Terms &amp; Conditions</a></p>
     <p><span data-i18n="footer_orders">Direct Orders:</span> <a href="mailto:info@nyirefamiltd.co.tz">info@nyirefamiltd.co.tz</a> | Tel: <a href="tel:+255754278149">+255 (0)754 278149</a></p>
   </footer>
 
