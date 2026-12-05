@@ -26,8 +26,6 @@ const TRANSLATIONS = {
     btn_order_sooji: "Order Wheat Grain Flour",
     exec_title: "Executive Leadership & Management",
     role_founder: "Founder",
-    role_founder: "Founder",
-    role_founder: "Founder",
     role_od: "Operations Director",
     hist_title: "Establishment",
     hist_desc: "Originally Nyirefami LTD was established in 1981 as re-pack flour and re-registered in 1991 under Certificate No. 50656, we have over four decades of heritage in milling clean cereal products.",
@@ -145,11 +143,9 @@ const TRANSLATIONS = {
     btn_order_sooji: "Agiza Unga wa Sooji",
     exec_title: "Uongozi Mkuu na Menejimenti",
     role_founder: "Mwanzilishi",
-    role_founder: "Mwanzilishi",
-    role_founder: "Mwazilishi",
     role_od: "Mkurugenzi wa Uendeshaji",
     hist_title: "Kuanzishwa",
-    hist_desc: "Mnamo mwaka 1981,Kampuni ya Nyirefami ilianzishwa jijini Arusha huku ikijishughulisha na usagaji na ufungashaji wa unga na kusajiliwa mwaka 1991 chini ya Cheti Na. 50656, tuna uzoefu wa zaidi ya miongo minne katika usagaji wa nafaka safi.",
+    hist_desc: "Mnamo mwaka 1981, Kampuni ya Nyirefami ilianzishwa jijini Arusha huku ikijishughulisha na usagaji na ufungashaji wa unga na kusajiliwa mwaka 1991 chini ya Cheti Na. 50656, tuna uzoefu wa zaidi ya miongo minne katika usagaji wa nafaka safi.",
     hist_link: "Soma Historia Kamili →",
     qual_title: "Ahadi ya Ubora na Usafi",
     qual_desc: "Uangalizi wetu wa karibu katika kuosha nafaka, kuondoa mawe, na ufungashaji wa usafi unahakikisha kila mfuko unaokufikia ni safi kabisa.",
@@ -170,7 +166,7 @@ const TRANSLATIONS = {
     prod_uwele_badge: "Unga wa Uwele",
     prod_uwele_desc: "Umejaa madini na vitamini muhimu, umesagwa maalum kwa ajili ya uji laini na wenye afya.",
     prod_atta_badge: "Unga wa Atta",
-    prod_atta_desc: "Hutumika kwa watu wazima na watoto, Bora kwa kutengeneza mikate (kahawia), chapati, keki, uji  na vyakula vingi vikavu.",
+    prod_atta_desc: "Hutumika kwa watu wazima na watoto, Bora kwa kutengeneza mikate (kahawia), chapati, keki, uji na vyakula vingi vikavu.",
     prod_sembe_badge: "Unga wa Sembe",
     prod_sembe_desc: "Chakula kikuu bora kwa familia nzima, unafaa kwa ugali na mapishi mbalimbali ya nyumbani.",
     prod_yellow_badge: "Sembe ya Njano",
@@ -486,11 +482,11 @@ function submitOrder(e) {
   }
 
   const whatsappUrl = `https://wa.me/255754278149?text=${encodeURIComponent(orderSummary)}`;
-  
+
   localStorage.removeItem('nyirefami_cart');
   updateCartBadge();
 
-  window.open(whatsappUrl, '_blank');
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   window.location.href = 'index.html';
 }
 
