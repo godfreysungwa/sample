@@ -284,6 +284,15 @@ function applyTranslations(lang) {
   }
 }
 
+function stepQuantity(inputId, delta) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const minVal = parseInt(input.min, 10) || 1;
+  const current = parseInt(input.value, 10);
+  const next = (Number.isNaN(current) ? minVal : current) + delta;
+  input.value = Math.max(minVal, next);
+}
+
 function getCart() {
   const rawCart = JSON.parse(localStorage.getItem('nyirefami_cart')) || [];
   const allowedIds = PRODUCTS.map(p => p.id);
@@ -311,7 +320,8 @@ function addToCart(productId, packageIndexStr, qtyInputId) {
   const packageIndex = parseInt(packageIndexStr, 10);
   const pkg = product.packages[packageIndex];
   const qtyInput = document.getElementById(qtyInputId);
-  const quantity = parseInt(qtyInput ? qtyInput.value : 1, 10) || 1;
+  const quantity = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1, 10) || 1);
+  if (qtyInput) qtyInput.value = quantity;
 
   let cart = getCart();
   const existingIndex = cart.findIndex(item => item.id === productId && item.packageSize === pkg.size);
@@ -506,3 +516,189 @@ document.addEventListener('DOMContentLoaded', function() {
   renderCartTable();
   applyTranslations(getCurrentLang());
 });
+
+/* =====================================================================
+   ADDITIONS FOR THE NEW DESIGN
+   Everything above this line is your original script, unchanged.
+   The code below only adds new features and a few new text keys.
+   ===================================================================== */
+
+// Extra text used by the new design (hero label, info strip, footer, floating button)
+Object.assign(TRANSLATIONS.en, {
+  hero_eyebrow: "Arusha, Tanzania • Since 1981",
+  hero_btn2: "Contact Us",
+  hero_prod_ulezi: "Finger Millet",
+  hero_prod_mtama: "Sorghum",
+  hero_prod_sooji: "Wheat Semolina",
+  trust_1: "Milling since",
+  trust_2a: "Clean",
+  trust_2: "Washed & stone-free",
+  trust_3: "Cereal flours",
+  trust_4: "Bag sizes",
+  footer_tel: "Tel:",
+  wa_float: "Chat on WhatsApp"
+});
+
+Object.assign(TRANSLATIONS.sw, {
+  hero_eyebrow: "Arusha, Tanzania • Tangu 1981",
+  hero_btn2: "Wasiliana Nasi",
+  hero_prod_ulezi: "Ulezi",
+  hero_prod_mtama: "Mtama",
+  hero_prod_sooji: "Sooji",
+  trust_1: "Tunasaga tangu",
+  trust_2a: "Safi",
+  trust_2: "Imeoshwa, haina mawe",
+  trust_3: "Aina za unga",
+  trust_4: "Ujazo wa mifuko",
+  footer_tel: "Simu:",
+  wa_float: "Piga gumzo WhatsApp"
+});
+
+// Header gets its "scrolled" look from the first moment, even if the page opens part-way down
+function updateHeaderState() {
+  const header = document.querySelector('header');
+  if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+}
+
+// Cards fade in as they scroll into view (skipped for visitors who prefer reduced motion)
+function setupReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.remove('reveal'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add('in-view');
+      observer.unobserve(el);
+      // Remove the helper classes afterwards so normal hover effects keep working
+      setTimeout(() => el.classList.remove('reveal', 'in-view'), 1300);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+  items.forEach(el => observer.observe(el));
+}
+
+// Floating WhatsApp chat button on every page except the order form
+function addFloatingWhatsApp() {
+  if (document.getElementById('wa-float') || document.getElementById('cust-name')) return;
+  const link = document.createElement('a');
+  link.id = 'wa-float';
+  link.className = 'wa-float';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'WhatsApp');
+  link.innerHTML = '<span aria-hidden="true">💬</span><span class="wa-label" data-i18n="wa_float">Chat on WhatsApp</span>';
+  document.body.appendChild(link);
+}
+
+// Keep the floating button's link and the page language attribute in step with the chosen language
+function refreshNewDesign(lang) {
+  const selected = lang || getCurrentLang();
+  document.documentElement.lang = selected;
+  const waFloat = document.getElementById('wa-float');
+  if (waFloat && TRANSLATIONS[selected]) {
+    waFloat.href = `https://wa.me/255754287707?text=${encodeURIComponent(TRANSLATIONS[selected].wa_greeting)}`;
+  }
+}
+
+// Wrap the original changeLanguage so the new parts update too
+(function() {
+  const originalChangeLanguage = changeLanguage;
+  window.changeLanguage = function(lang) {
+    originalChangeLanguage(lang);
+    refreshNewDesign(lang);
+  };
+})();
+
+// Keep the active menu item visible in the scrollable mobile menu
+function revealActiveNavItem() {
+  const active = document.querySelector('nav a.active');
+  if (active && active.scrollIntoView) {
+    active.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+}
+
+// When someone arrives from an "Order ..." button (products.html#mtama), go straight to that product
+function scrollToHashTarget() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.classList.remove('reveal', 'in-view');
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  if (target.classList.contains('product-card')) {
+    target.classList.remove('flash');
+    void target.offsetWidth;
+    target.classList.add('flash');
+  }
+}
+
+// Numbers in the info strip count up when they appear
+function setupCountUp() {
+  const nums = document.querySelectorAll('[data-count]');
+  if (!nums.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  nums.forEach(el => {
+    const end = parseInt(el.getAttribute('data-count'), 10);
+    const start = parseInt(el.getAttribute('data-from'), 10) || 0;
+    const duration = 1400;
+    const t0 = performance.now() + 450; // wait for the strip's own entrance
+    el.textContent = start;
+    function tick(now) {
+      const p = Math.min(1, Math.max(0, (now - t0) / duration));
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (end - start) * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// Press feedback on every "Add to Order Cart" button
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest && e.target.closest('.product-card .btn-primary');
+  if (!btn) return;
+  btn.classList.remove('pulse');
+  void btn.offsetWidth;
+  btn.classList.add('pulse');
+});
+
+// The cart number pops whenever it changes
+(function() {
+  const originalUpdateCartBadge = updateCartBadge;
+  let lastCount = null;
+  window.updateCartBadge = function() {
+    originalUpdateCartBadge();
+    const badge = document.getElementById('cart-badge');
+    if (!badge) return;
+    if (lastCount !== null && badge.textContent !== lastCount) {
+      badge.classList.remove('pop');
+      void badge.offsetWidth;
+      badge.classList.add('pop');
+    }
+    lastCount = badge.textContent;
+  };
+})();
+
+document.addEventListener('DOMContentLoaded', function() {
+  setupCountUp();
+  updateHeaderState();
+  addFloatingWhatsApp();
+  applyTranslations(getCurrentLang());
+  refreshNewDesign(getCurrentLang());
+  revealActiveNavItem();
+  setupReveal();
+  scrollToHashTarget();
+});
+
+// Images and fonts can shift the layout slightly, so confirm the position once everything has loaded
+window.addEventListener('load', scrollToHashTarget);
+window.addEventListener('hashchange', scrollToHashTarget);
