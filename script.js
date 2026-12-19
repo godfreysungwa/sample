@@ -128,7 +128,7 @@ const TRANSLATIONS = {
 
     // Home Page
     hero_title: "Halisi na Asilia",
-    hero_sub: "Usagaji na ufungashaji bora wa unga safi wa nafaka usio na mawe jijini Arusha, Tanzania.",
+    hero_sub: "Uzalishaji na ufungashaji bora wa unga safi wa nafaka usio na mawe jijini Arusha, Tanzania.",
     hero_btn: "Tazama na Agiza Bidhaa",
     purpose_badge: "Lengo Letu",
     purpose_title: "Kulisha Familia Nzima kwa Lishe Bora",
