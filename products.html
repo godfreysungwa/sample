@@ -8,8 +8,11 @@
   <meta name="keywords" content="Unga wa Ulezi, Finger Millet Flour, Wimbi flour Tanzania, Unga wa Mtama, Sorghum Flour Arusha, Unga wa Sooji, Wheat Grain Flour semolina, cereal flour catalog Tanzania">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#8C2D19">
+  <link rel="icon" href="logo.jpg">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -42,9 +45,9 @@
     <div class="product-grid">
 
       <!-- 1. Finger Millet Flour -->
-      <div id="ulezi" class="product-card">
+      <div id="ulezi" class="product-card prod-ulezi reveal">
         <div>
-          <div class="product-img-container"><img src="04.JPG" alt="Unga wa Ulezi graded finger millet flour packet by Nyirefami Limited Arusha"></div>
+          <div class="product-img-container"><img loading="lazy" decoding="async" src="ulezi.jpg" width="800" height="800" alt="Unga wa Ulezi graded finger millet flour packet by Nyirefami Limited Arusha"></div>
           <span class="badge" data-i18n="prod_ulezi_badge">Unga wa Ulezi • Finger Millet Flour</span>
           <p data-i18n="prod_ulezi_desc">Traditional breakfast energizer (wimbi); highly recommended for nursing mothers and postpartum recovery.</p>
         </div>
@@ -58,7 +61,11 @@
             </div>
             <div class="option-group">
               <label for="ulezi-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
-              <input type="number" id="ulezi-qty" class="quantity-input" value="1" min="1">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="stepQuantity('ulezi-qty', -1)">&minus;</button>
+                <input type="number" id="ulezi-qty" class="quantity-input" value="1" min="1" inputmode="numeric">
+                <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="stepQuantity('ulezi-qty', 1)">+</button>
+              </div>
             </div>
           </div>
           <button class="btn-primary" style="width: 100%;" onclick="addToCart('ulezi', document.getElementById('ulezi-pkg').value, 'ulezi-qty')" data-i18n="btn_add_cart">+ Add to Order Cart</button>
@@ -66,9 +73,9 @@
       </div>
 
       <!-- 2. Sorghum Flour -->
-      <div id="mtama" class="product-card">
+      <div id="mtama" class="product-card prod-mtama reveal">
         <div>
-          <div class="product-img-container"><img src="02.JPG" alt="Unga wa Mtama graded sorghum flour packet by Nyirefami Limited Arusha"></div>
+          <div class="product-img-container"><img loading="lazy" decoding="async" src="mtama.jpg" width="800" height="800" alt="Unga wa Mtama graded sorghum flour packet by Nyirefami Limited Arusha"></div>
           <span class="badge" data-i18n="prod_mtama_badge">Unga wa Mtama • Sorghum Flour</span>
           <p data-i18n="prod_mtama_desc">Great for stiff porridge (ugali) and baking; beneficial for diabetic diets and fracture recovery.</p>
         </div>
@@ -82,7 +89,11 @@
             </div>
             <div class="option-group">
               <label for="mtama-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
-              <input type="number" id="mtama-qty" class="quantity-input" value="1" min="1">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="stepQuantity('mtama-qty', -1)">&minus;</button>
+                <input type="number" id="mtama-qty" class="quantity-input" value="1" min="1" inputmode="numeric">
+                <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="stepQuantity('mtama-qty', 1)">+</button>
+              </div>
             </div>
           </div>
           <button class="btn-primary" style="width: 100%;" onclick="addToCart('mtama', document.getElementById('mtama-pkg').value, 'mtama-qty')" data-i18n="btn_add_cart">+ Add to Order Cart</button>
@@ -90,9 +101,9 @@
       </div>
 
       <!-- 3. Wheat Grain Flour -->
-      <div id="sooji" class="product-card">
+      <div id="sooji" class="product-card prod-sooji reveal">
         <div>
-          <div class="product-img-container"><img src="03.JPG" alt="Unga wa Sooji graded wheat grain semolina flour packet by Nyirefami Limited Arusha"></div>
+          <div class="product-img-container"><img loading="lazy" decoding="async" src="sooji.jpg" width="800" height="800" alt="Unga wa Sooji graded wheat grain semolina flour packet by Nyirefami Limited Arusha"></div>
           <span class="badge" data-i18n="prod_sooji_badge">Unga wa Sooji • Wheat Grain Flour</span>
           <p data-i18n="prod_sooji_desc">Nutritious semolina option for babies aged 4+ months; ideal for cream cakes, chapati, maandazi, macaroni, and desserts.</p>
         </div>
@@ -106,7 +117,11 @@
             </div>
             <div class="option-group">
               <label for="sooji-qty" style="font-weight: 800; color: var(--primary-dark);" data-i18n="lbl_qty">Quantity</label>
-              <input type="number" id="sooji-qty" class="quantity-input" value="1" min="1">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="stepQuantity('sooji-qty', -1)">&minus;</button>
+                <input type="number" id="sooji-qty" class="quantity-input" value="1" min="1" inputmode="numeric">
+                <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="stepQuantity('sooji-qty', 1)">+</button>
+              </div>
             </div>
           </div>
           <button class="btn-primary" style="width: 100%;" onclick="addToCart('sooji', document.getElementById('sooji-pkg').value, 'sooji-qty')" data-i18n="btn_add_cart">+ Add to Order Cart</button>
@@ -118,7 +133,7 @@
 
   <footer>
     <p>&copy; Nyirefami Limited. Arusha, Tanzania. | <a href="terms.html" data-i18n="footer_terms">Terms &amp; Conditions</a></p>
-    <p><span data-i18n="footer_orders">Direct Orders:</span> <a href="mailto:info@nyirefamiltd.co.tz">info@nyirefamiltd.co.tz</a> | Tel: <a href="tel:+255754278149">+255 (0)754 278149</a></p>
+    <p><span data-i18n="footer_orders">Direct Orders:</span> <a href="mailto:info@nyirefamiltd.co.tz">info@nyirefamiltd.co.tz</a> | <span data-i18n="footer_tel">Tel:</span> <a href="tel:+255754278149">+255 (0)754 278149</a></p>
   </footer>
 
   <script src="script.js"></script>
