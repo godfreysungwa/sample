@@ -1,5 +1,6 @@
 /* Nyirefami Limited - Main Stylesheet */
 :root {
+  color-scheme: light;
   --primary: #8C2D19;        /* Warm Millet Auburn */
   --primary-dark: #5C1A0C;   /* Deep Earth */
   --accent-gold: #D99B26;    /* Grain Gold */
@@ -140,6 +141,7 @@ nav a:hover, nav a.active {
 
 /* Language Selector Styling */
 .lang-select {
+  color-scheme: light;
   background-color: rgba(255, 255, 255, 0.15);
   color: #fff;
   border: 1px solid var(--accent-gold);
@@ -509,7 +511,13 @@ header::after {
   font-size: 1rem;
   font-family: var(--font-main);
   background-color: #fff;
+  color: var(--text-color);
   transition: border-color 0.2s ease;
+}
+
+.package-select option {
+  background-color: #fff;
+  color: var(--text-color);
 }
 
 .package-select:focus, .quantity-input:focus, 
@@ -537,6 +545,8 @@ header::after {
   border-radius: 6px;
   font-size: 1rem;
   font-family: var(--font-main);
+  background-color: #fff;
+  color: var(--text-color);
 }
 
 .cart-table-container {
